@@ -4,25 +4,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>PlumMC | Minecraft Server</title>
 
+<!-- Minecraft-style fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
 <style>
+
 :root {
     --bg: #101114;
     --card: #1b1d22;
     --text: #ffffff;
-    --muted: #b8b8b8;
-    --border: #353535;
-    --gold: #ffae00;
-    --red: #e52d35;
+    --muted: #bdbdbd;
+    --border: #454545;
+    --gold: #ffaa00;
+    --red: #ff5555;
+    --green: #00aa00;
 }
 
 body.light {
-    --bg: #f2f2f2;
+    --bg: #eeeeee;
     --card: #ffffff;
     --text: #171717;
     --muted: #555555;
-    --border: #cccccc;
+    --border: #bdbdbd;
 }
 
 * {
@@ -34,19 +40,23 @@ body.light {
 body {
     background: var(--bg);
     color: var(--text);
-    font-family: Arial, sans-serif;
-    transition: background 0.3s, color 0.3s;
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+    transition: 0.3s;
     text-align: center;
 }
 
+/* HEADER */
+
 header {
-    padding: 45px 15px 30px;
+    padding: 65px 15px 40px;
 }
 
 .logo {
-    font-size: clamp(38px, 8vw, 65px);
-    font-weight: 900;
-    letter-spacing: 2px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(25px, 6vw, 48px);
+    line-height: 1.6;
+    text-shadow: 4px 4px #000000;
 }
 
 .gold {
@@ -58,107 +68,152 @@ header {
 }
 
 .server-ip {
-    margin-top: 12px;
-    color: #35b653;
-    font-size: clamp(17px, 4vw, 25px);
-    font-weight: bold;
+    color: var(--green);
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(10px, 2.5vw, 17px);
+    margin-top: 25px;
+    line-height: 2;
     word-break: break-word;
+    text-shadow: 2px 2px #000000;
 }
+
+/* THEME BUTTON */
 
 .theme-btn {
     position: absolute;
-    top: 18px;
-    right: 18px;
-    padding: 10px 15px;
-    border: 1px solid var(--border);
+    top: 15px;
+    right: 15px;
     background: var(--card);
     color: var(--text);
-    border-radius: 8px;
+    border: 2px solid var(--border);
+    padding: 12px;
+    font-family: 'VT323', monospace;
+    font-size: 20px;
     cursor: pointer;
-    font-size: 15px;
+    box-shadow: 4px 4px #000000;
 }
+
+.theme-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* SEPARATOR */
 
 hr {
     border: none;
-    border-top: 2px solid var(--border);
-    margin: 20px auto;
+    border-top: 3px solid var(--border);
     width: 90%;
-}
-
-.banner {
-    width: 90%;
-    max-width: 1000px;
-    border-radius: 12px;
-    border: 2px solid var(--border);
-    display: block;
     margin: 25px auto;
 }
 
-.description {
-    max-width: 850px;
+/* BANNER */
+
+.banner {
+    display: block;
+    width: 90%;
+    max-width: 1000px;
     margin: 30px auto;
-    padding: 0 20px;
+    border: 4px solid #000000;
+    box-shadow: 6px 6px #000000;
+    image-rendering: auto;
+}
+
+/* DESCRIPTION */
+
+.description {
+    max-width: 900px;
+    padding: 20px;
+    margin: 30px auto;
     color: var(--muted);
-    font-size: 18px;
+    font-size: 27px;
+    line-height: 1.5;
+}
+
+/* HEADINGS */
+
+h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(16px, 3vw, 24px);
+    margin: 45px 15px;
     line-height: 1.8;
 }
 
-h2 {
-    font-size: 30px;
-    margin: 30px 0;
-}
+/* RANKS */
 
 .ranks {
     display: flex;
     justify-content: center;
     align-items: stretch;
-    gap: 20px;
     flex-wrap: wrap;
-    padding: 15px 20px 40px;
+    gap: 25px;
+    padding: 15px 20px 45px;
 }
 
 .rank-card {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 28px 22px;
-    width: 280px;
-    transition: transform 0.2s;
+    border: 3px solid var(--border);
+    box-shadow: 6px 6px #000000;
+    padding: 30px 20px;
+    width: 300px;
+    transition: 0.2s;
 }
 
 .rank-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
 }
 
 .rank-card h3 {
-    font-size: 26px;
-    margin-bottom: 15px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 16px;
+    margin-bottom: 25px;
+    line-height: 1.8;
 }
 
 .rank-card p {
     color: var(--muted);
-    line-height: 1.6;
-    font-size: 16px;
+    font-size: 25px;
+    line-height: 1.5;
 }
 
 .supreme {
-    color: #bd72ff;
+    color: #cc66ff;
 }
 
 .vip {
     color: #ffcc33;
 }
 
-.footer {
-    padding: 30px 15px;
-    font-size: 24px;
-    font-weight: bold;
-    letter-spacing: 3px;
+/* FOOTER */
+
+footer {
+    padding: 35px 15px 50px;
 }
 
-@media (max-width: 600px) {
+.footer-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(15px, 3vw, 22px);
+    text-shadow: 3px 3px #000000;
+    line-height: 1.8;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
     header {
-        padding-top: 75px;
+        padding-top: 85px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .server-ip {
+        font-size: 10px;
+    }
+
+    .description {
+        font-size: 23px;
     }
 
     .rank-card {
@@ -166,20 +221,26 @@ h2 {
         max-width: 350px;
     }
 
-    .description {
-        font-size: 16px;
+    .theme-btn {
+        font-size: 17px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
-<button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
-    ☀️ Light Mode
+<!-- THEME BUTTON -->
+
+<button class="theme-btn" id="themeBtn" onclick="toggleTheme()">
+    ☀ LIGHT MODE
 </button>
 
+<!-- HEADER -->
+
 <header>
+
     <div class="logo">
         <span class="gold">Plum</span><span class="red">MC</span>
     </div>
@@ -187,63 +248,97 @@ h2 {
     <div class="server-ip">
         plummc.joinmc.world
     </div>
+
 </header>
 
 <hr>
 
-<!-- SERVER IMAGE -->
-<img src="20261220_114224.jpg"
-     alt="PlumMC Minecraft Server"
-     class="banner">
+<!-- MINECRAFT BANNER -->
+
+<img
+    src="20261220_114224.jpg"
+    alt="PlumMC Minecraft Server"
+    class="banner"
+>
 
 <hr>
 
+<!-- DESCRIPTION -->
+
 <section class="description">
+
     PlumMC is a survival Minecraft server made by
     TheDarkGuyOP. It has shops, auction house, and ranks
     just like a normal server. This server is made for
     Minecraft: Java Edition.
+
 </section>
 
 <hr>
 
-<h2>🏆 Server Ranks</h2>
+<!-- RANKS -->
+
+<h2>SERVER RANKS</h2>
 
 <section class="ranks">
 
     <div class="rank-card">
-        <h3 class="supreme">✦ Supreme</h3>
+
+        <h3 class="supreme">
+            ✦ SUPREME
+        </h3>
+
         <p>
             A rank for having better perks than VIP and Member.
         </p>
+
     </div>
 
     <div class="rank-card">
-        <h3 class="vip">★ VIP</h3>
+
+        <h3 class="vip">
+            ★ VIP
+        </h3>
+
         <p>
             Includes perks like /echest.
         </p>
+
     </div>
 
 </section>
 
 <hr>
 
-<footer class="footer">
-    PlumMC WEB
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-title">
+        PlumMC WEB
+    </div>
+
 </footer>
 
+<!-- THEME SCRIPT -->
+
 <script>
+
 function toggleTheme() {
+
     document.body.classList.toggle("light");
 
-    const isLight = document.body.classList.contains("light");
+    const isLight =
+        document.body.classList.contains("light");
 
     document.getElementById("themeBtn").textContent =
-        isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
+        isLight ? "☾ DARK MODE" : "☀ LIGHT MODE";
+
 }
+
 </script>
 
 </body>
 </html>
+
 
