@@ -1,1 +1,249 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlumMC | Minecraft Server</title>
+
+<style>
+:root {
+    --bg: #101114;
+    --card: #1b1d22;
+    --text: #ffffff;
+    --muted: #b8b8b8;
+    --border: #353535;
+    --gold: #ffae00;
+    --red: #e52d35;
+}
+
+body.light {
+    --bg: #f2f2f2;
+    --card: #ffffff;
+    --text: #171717;
+    --muted: #555555;
+    --border: #cccccc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    transition: background 0.3s, color 0.3s;
+    text-align: center;
+}
+
+header {
+    padding: 45px 15px 30px;
+}
+
+.logo {
+    font-size: clamp(38px, 8vw, 65px);
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.red {
+    color: var(--red);
+}
+
+.server-ip {
+    margin-top: 12px;
+    color: #35b653;
+    font-size: clamp(17px, 4vw, 25px);
+    font-weight: bold;
+    word-break: break-word;
+}
+
+.theme-btn {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--border);
+    margin: 20px auto;
+    width: 90%;
+}
+
+.banner {
+    width: 90%;
+    max-width: 1000px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    display: block;
+    margin: 25px auto;
+}
+
+.description {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 20px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+h2 {
+    font-size: 30px;
+    margin: 30px 0;
+}
+
+.ranks {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 15px 20px 40px;
+}
+
+.rank-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 22px;
+    width: 280px;
+    transition: transform 0.2s;
+}
+
+.rank-card:hover {
+    transform: translateY(-5px);
+}
+
+.rank-card h3 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.rank-card p {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.supreme {
+    color: #bd72ff;
+}
+
+.vip {
+    color: #ffcc33;
+}
+
+.footer {
+    padding: 30px 15px;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding-top: 75px;
+    }
+
+    .rank-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .description {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
+    ☀️ Light Mode
+</button>
+
+<header>
+    <div class="logo">
+        <span class="gold">Plum</span><span class="red">MC</span>
+    </div>
+
+    <div class="server-ip">
+        plummc.joinmc.world
+    </div>
+</header>
+
+<hr>
+
+<!-- SERVER IMAGE -->
+<img src="plummc-banner.jpg"
+     alt="PlumMC Minecraft Server"
+     class="banner">
+
+<hr>
+
+<section class="description">
+    PlumMC is a survival Minecraft server made by
+    TheDarkGuyOP. It has shops, auction house, and ranks
+    just like a normal server. This server is made for
+    Minecraft: Java Edition.
+</section>
+
+<hr>
+
+<h2>🏆 Server Ranks</h2>
+
+<section class="ranks">
+
+    <div class="rank-card">
+        <h3 class="supreme">✦ Supreme</h3>
+        <p>
+            A rank for having better perks than VIP and Member.
+        </p>
+    </div>
+
+    <div class="rank-card">
+        <h3 class="vip">★ VIP</h3>
+        <p>
+            Includes perks like /echest.
+        </p>
+    </div>
+
+</section>
+
+<hr>
+
+<footer class="footer">
+    PlumMC WEB
+</footer>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("light");
+
+    const isLight = document.body.classList.contains("light");
+
+    document.getElementById("themeBtn").textContent =
+        isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
+}
+</script>
+
+</body>
+</html>
+
